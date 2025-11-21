@@ -1,291 +1,813 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TerraNavix — Автоматичне керування нового покоління</title>
-  <link rel="stylesheet" href="./css/style.css" />
-  <link rel="icon" type="image/svg+xml" href="./assets/terra-navix-icon.svg" />
+  <meta charset="utf-8">
+  <title>TerraNavix — автопілот нового покоління | FRENDT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="TerraNavix — система автоматичного водіння для сільськогосподарської техніки з точністю до ±2,5 см. Автопілот нового покоління від FRENDT."
+  >
+  <link rel="stylesheet" href="/css/style.css">
+
+
 </head>
 <body>
-  <header class="tn-header">
-    <div class="tn-container tn-header__inner">
-      <div class="tn-logo">
-        Terra<span>Navix</span>
-      </div>
-      <nav class="tn-nav">
-        <a href="#benefits">Переваги</a>
-        <a href="#autopilot-compare">Порівняння</a>
-        <a href="#specs">Характеристики</a>
-        <a href="#kit">Комплектація</a>
-        <a href="#price">Ціна</a>
-        <a href="#lead">Заявка</a>
-      </nav>
-      <button class="tn-header__cta" data-scroll="#lead">Замовити консультацію</button>
+
+
+  <!-- Intro splash з відео -->
+  <div id="intro-splash" class="intro-splash">
+    <div class="intro-splash__card">
+      <video
+        id="intro-video"
+        class="intro-splash__video"
+        src="/assets/robot_na_alfi_compressed.mp4"  
+        autoplay
+        muted
+        playsinline
+      ></video>
     </div>
+  </div>
+
+
+
+  <header class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-inner container">
+      <nav class="nav">
+        <div class="nav-logo">
+          <img class="nav-logo-mark" src="/assets/TerraNavix_white.png" alt="">
+
+        </div>
+        <ul class="nav-links">
+          <li><a href="#about">Що таке TerraNavix?</a></li>
+          <li><a href="#ecosystem">Чому</a></li>
+          <li><a href="#specs">Характеристики</a></li>
+          <li><a href="#order">Замовити</a></li>
+        </ul>
+        <a href="#order" class="nav-cta" data-open-order>Замовити</a>
+
+        
+      </nav>
+
+      <div class="hero-grid">
+        <!-- Ліва частина: текст -->
+        <div class="hero-content">
+          <div class="hero-label">Автопілот для сільгосптехніки</div>
+          <h1 class="hero-title">
+            <span class="brand-terra">Terra</span><span class="brand-navix">Navix</span>
+            <span class="hero-title-sub">Автоматичне керування нового покоління</span>
+          </h1>
+          <p class="hero-text">
+            Працюйте з точністю до ±2,5 см, без пропусків і перекриттів.
+            Сенсорний дисплей, електромеханічне кермо та GPS антена — все в одному рішенні.
+          </p>
+          <div class="hero-actions">
+
+            <a href="#order" class="btn-primary" data-open-order>Замовити консультацію</a>
+
+            <a href="#compare" class="btn-secondary">Дивитись переваги</a>
+          </div>
+          <div class="hero-meta">
+            <span>Монтаж за 4 години</span>
+            <span>RTK сигнал до кінця 2025 безкоштовно</span>
+          </div>
+
+        </div>
+
+        <!-- Права частина: анімація трактора -->
+        <div class="hero-scene">
+
+          <div class="hero-track">
+            <div class="hero-tractor">
+              <div class="tractor-body">
+                <div class="tractor-cabin"></div>
+                <div class="tractor-exhaust"></div>
+                <div class="tractor-antenna"></div>
+                <div class="tractor-smoke"></div>
+              </div>
+
+              <div class="tractor-wheel tractor-wheel--back"></div>
+              <div class="tractor-wheel tractor-wheel--front"></div>
+            </div>
+
+            <div class="hero-title-path">
+              <span class="hero-title-path-main">
+                <span class="brand-terra">Terra</span><span class="brand-navix">Navix</span>
+              </span>
+              <span class="hero-title-path-sub">Точність, яку видно з космосу</span>
+            </div>
+          </div>
+
+                    <!-- 🔹 Блок для фото під трактором -->
+            <div class="hero-photo-slot">
+              <img src="/assets/TerraNavix.png" alt="Робота TerraNavix в полі">
+            </div>
+          </div>
+
+
+        </div>
+
+
+
   </header>
 
+    <!-- FIXED SOCIAL BAR -->
+    <div class="fixed-social">
+      <div class="fixed-social__inner">
+        <!-- Instagram -->
+        <a
+          href="https://www.instagram.com/frendt_llc?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+          class="fixed-social__link fixed-social__link--ig mt2px"
+          aria-label="Instagram"
+          target="_blank"
+        >
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4.3"></circle>
+            <circle cx="17" cy="7" r="1.4"></circle>
+          </svg>
+        </a>
+
+        <!-- Telegram -->
+        <a
+          href="https://t.me/FRENDT_llc"
+          class="fixed-social__link fixed-social__link--tg"
+          aria-label="Telegram"
+          target="_blank"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M4 12.5 19.2 4.4a1 1 0 0 1 1.4 1.1l-2.6 14a1 1 0 0 1-1.5.7l-4.4-2.9-2.3 2.3a.7.7 0 0 1-1.2-.4l-.4-4.2-3.8-1.9a.9.9 0 0 1 .1-1.6z"></path>
+          </svg>
+        </a>
+ 
+        <!-- Telegram AI -->
+        <a
+          href="https://t.me/frendt_support_bot"
+          class="fixed-social__link fixed-social__link--tgai"
+          aria-label="Telegram AI"
+          target="_blank"
+        >
+          <span class="fixed-social__text">AI</span>
+        </a>
+
+
+        <!-- TikTok -->
+        <a
+          href="https://www.tiktok.com/@frendt_life?_r=1&_t=ZM-910jkI6EXed"
+          class="fixed-social__link fixed-social__link--tt"
+          aria-label="TikTok"
+          target="_blank"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M14 5.2v7.2a3.3 3.3 0 1 1-2.7-3.3" />
+            <path d="M14 5a4 4 0 0 0 3.3 3.1" />
+          </svg>
+        </a>
+
+        <!-- Facebook -->
+        <a
+          href="https://www.facebook.com/share/1ack5v92ZF/?mibextid=wwXIfr"
+          class="fixed-social__link fixed-social__link--fb"
+          aria-label="Facebook"
+          target="_blank"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M14 7h2V4h-2a4 4 0 0 0-4 4v2H8v3h2v7h3v-7h2.2L16 10h-3V8a1 1 0 0 1 1-1z"></path>
+          </svg>
+        </a>
+
+        <!-- YouTube -->
+        <a
+          href="https://youtube.com/@frendt_llc?si=X3FMAfCSR9Lz82fK"
+          class="fixed-social__link fixed-social__link--yt"
+          aria-label="YouTube"
+          target="_blank"
+        >
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="7" width="18" height="10" rx="3"></rect>
+            <path d="M11 10.2v3.6L14.3 12z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+      <!-- Кнопка для відкриття соц-бару на мобільних -->
+      <button
+        class="fixed-social-toggle"
+        type="button"
+        data-social-toggle
+        aria-label="Наші соцмережі"
+      >
+        <span class="fixed-social-toggle__icon">☰</span>
+      </button>
+
+
+
   <main>
-    <!-- HERO з трактором -->
-    <section class="tn-hero" id="top">
-      <div class="tn-container tn-hero__inner">
-        <div class="tn-hero__content">
-          <p class="tn-hero__eyebrow">Автоматичне керування нового покоління</p>
-          <h1 class="tn-hero__title">
-            Terra<span>Navix</span> для вашої техніки
-          </h1>
-          <p class="tn-hero__subtitle">
-            Інтегрована система автоматичного водіння з точністю до ±2,5 см,
-            без складного монтажу та зайвих кабелів.
-          </p>
-          <ul class="tn-hero__bullets">
-            <li>Монтаж за 4 години</li>
-            <li>Універсальне підключення до різної техніки</li>
-            <li>Інтуїтивне керування — навіть для новачків</li>
-            <li>Надточна робота від 0,5 км/год</li>
-          </ul>
-          <div class="tn-hero__cta-row">
-            <button class="tn-btn tn-btn--primary" data-scroll="#lead">
-              Хочу демонстрацію
-            </button>
-            <button class="tn-btn tn-btn--ghost" data-scroll="#benefits">
-              Дізнатися більше
-            </button>
-          </div>
+    <!-- Перший екран після героя: детально про TerraNavix -->
+    <section id="about" class="section section-about">
+      <div class="section-about-inner">
+        <div class="section-about-topline">
+          <span class="badge">Що вміє TerraNavix</span>
+          <h2>Автопілот, який тримає ряд навіть там, де його не видно</h2>
         </div>
 
-        <div class="tn-hero__animation">
-          <div class="tn-hero__sky"></div>
-          <div class="tn-hero__field"></div>
+        <div class="about-grid">
+          <div class="about-col-main">
+            <p>
+              TerraNavix — система автоматичного водіння нового покоління. Це інтегрована система
+              автоматичного керування для сільськогосподарської техніки, що забезпечує точність руху
+              до ±2,5 см без складного монтажу чи налаштувань.
+            </p>
+            <p>
+              Електромеханічне кермо, GPS-антена, контролер та дисплей об’єднані в одному рішенні. Завдяки
+              універсальному підключенню система сумісна з більшістю видів техніки та встановлюється
+              всього за кілька годин. Ви задаєте лінії руху — автопілот веде трактор по ідеально рівних
+              проходах і мінімізує перекриття та пропуски.
+            </p>
+            <p>
+              Система працює на базі RTK-мережі FRENDT, підтримує кілька супутникових систем
+              (GPS, Beidou, GLONASS, Galileo) і стабільно тримає курс навіть на схилах та складному рельєфі
+              завдяки IMU-модулю з компенсацією рельєфу.
+            </p>
 
-          <div class="tn-hero__path">
-            <div class="tn-hero__track"></div>
-            <div class="tn-hero__track"></div>
-            <div class="tn-hero__track"></div>
-          </div>
-
-          <div class="tn-tractor">
-            <div class="tn-tractor__body">
-              <div class="tn-tractor__cabin"></div>
-              <div class="tn-tractor__exhaust"></div>
-              <div class="tn-tractor__antenna"></div>
-              <div class="tn-tractor__smoke"></div>
+            <div class="about-pills">
+              <span>Точність до ±2,5 см</span>
+              <span>RTK FRENDT по всій Україні</span>
+              <span>Мульти-GNSS</span>
+              <span>Компенсація рельєфу (T3)</span>
+              <span>Швидкий монтаж</span>
+              <span>Інтуїтивний інтерфейс</span>
             </div>
-            <div class="tn-tractor__wheel tn-tractor__wheel--big"></div>
-            <div class="tn-tractor__wheel tn-tractor__wheel--small"></div>
           </div>
 
-          <div class="tn-hero__trace">
-            <span class="tn-hero__trace-text">
-              Terra<span>Navix</span>
-            </span>
+          <div class="about-col-side">
+            <div class="about-card">
+              <h3>Як це виглядає в роботі?</h3>
+              <ul>
+                <li>Водій задає поле та лінії руху на сенсорному дисплеї.</li>
+                <li>TerraNavix сам повертає кермо — трактор йде по ідеально рівних проходах.</li>
+                <li>Оператор контролює агрегат та швидкість, а не «ловить» ряд.</li>
+                <li>Усі маршрути зберігаються й можуть бути повторно використані.</li>
+                <li>Функція «авторозворот» допомагає автоматично розвертатися на кінці гону.</li>
+              </ul>
+            </div>
+
+            <div class="about-metrics">
+              <div class="metric">
+                <span class="metric-value">до 15%</span>
+                <span class="metric-label">економії пального</span>
+              </div>
+              <div class="metric">
+                <span class="metric-value">0&nbsp;пропусків на нічних роботах</span>
+                <span class="metric-label">та в умовах поганої видимості</span>
+              </div>
+              <div class="metric">
+                <span class="metric-value">4&nbsp;год</span>
+                <span class="metric-label">швидкий монтаж</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Переваги -->
-    <section class="tn-section" id="benefits">
-      <div class="tn-container">
-        <h2 class="tn-section__title">Чому TerraNavix</h2>
-        <p class="tn-section__subtitle">
-          Система створена для того, щоб спростити роботу механізаторів і прибрати людський фактор з поля.
+
+<!-- КАЛЬКУЛЯТОР ОКУПНОСТІ -->
+<section id="calculator" class="section section-calculator">
+  <div class="container calculator-inner">
+    <div class="calculator-left">
+      <span class="badge badge-green">Калькулятор окупності</span>
+      <h2>Порахуймо, за скільки сезонів окупиться TerraNavix у вашому господарстві</h2>
+      <p class="calc-sub">
+        Введіть площу і оберіть культуру. Ми врахуємо типові перекриття без автопілота
+        та з TerraNavix і покажемо орієнтовну економію за сезон.
+      </p>
+
+      <ul class="calc-list">
+        <li>Площа — сумарно по тих полях, де трактор вносить добрива, ЗЗР та насіння.</li>
+        <li>Якщо знаєте свої реальні витрати на 1 га — впишіть їх нижче. 
+            Якщо ні — калькулятор візьме типове значення по культурі.</li>
+        <li>У розрахунку закладено 15&nbsp;% перекриттів без автопілота та 3&nbsp;% з TerraNavix.</li>
+      </ul>
+    </div>
+
+    <div class="calculator-right">
+      <form id="roi-form" class="calc-form">
+        <div class="form-row">
+          <label>
+            Площа обробітку, га
+            <input type="number" name="area" min="1" step="1" value="2000" required />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Культура
+            <select name="crop" id="crop-select" required>
+              <option value="wheat_winter">Пшениця</option>
+              <option value="corn">Кукурудза</option>
+              <option value="sunflower">Соняшник</option>
+              <option value="soy">Соя</option>
+              <option value="rapeseed">Ріпак</option>
+              <option value="barley">Ячмінь</option>
+              <option value="sugar_beet">Цукровий буряк</option>
+              <option value="potato">Картопля</option>
+              <option value="vegetables">Овочі відкритого ґрунту</option>
+              <option value="forage">Люцерна / конюшина (кормові трави)</option>
+            </select>
+          </label>
+          <p class="calc-note" id="crop-cost-note">
+            Орієнтовні витрати: 7 000–12 000 ₴/га.
+          </p>
+        </div>
+
+        <!-- 🔹 НЕОБОВ’ЯЗКОВЕ ПОЛЕ З ТОЧНОЮ СУМОЮ -->
+        <div class="form-row">
+          <label>
+            Ваші витрати на 1 га, ₴ (необов'язково)
+            <input
+              type="number"
+              name="customCost"
+              min="0"
+              step="100"
+              placeholder="Наприклад, 12500"
+            />
+          </label>
+          <p class="calc-note calc-note-small">
+           Поле можна залишити пустим, є зафіксовані данні по кожній культурі.
+          </p>
+        </div>
+
+        <button type="submit" class="btn-primary btn-full">
+          Розрахувати окупність
+        </button>
+      </form>
+
+      <div class="calc-results" id="roi-results">
+        <h3>Результат розрахунку</h3>
+        <p><strong>Економія за сезон:</strong> <span id="result-savings">—</span></p>
+        <p><strong>Окупність системи:</strong> <span id="result-payback">—</span></p>
+        <p>
+          <strong>Закладені перекриття:</strong>
+          <span id="result-economy">—</span>
         </p>
-        <div class="tn-grid tn-grid--3">
-          <article class="tn-card">
-            <h3>Максимальна точність</h3>
-            <p>
-              Робота з RTK-сигналом та компенсацією рельєфу забезпечує стабільну точність до ±2,5 см
-              навіть на схилах та пересіченій місцевості.
-            </p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+    <!-- Відгуки клієнтів -->
+    <section id="reviews" class="section section-reviews">
+      <div class="container">
+        <div class="reviews-header">
+          <span class="badge badge-soft">Досвід господарств</span>
+          <h2>Що кажуть клієнти про TerraNavix</h2>
+          <p>
+            Наші клієнти вже економлять тисячі гривень щороку.
+          </p>
+        </div>
+
+        <div class="reviews-slider" data-slider="reviews">
+          <button
+            class="reviews-arrow reviews-arrow--prev"
+            type="button"
+            aria-label="Попередні відгуки"
+          >
+            ‹
+          </button>
+
+          <div class="reviews-list">
+            <!-- Картка 1: текст -->
+            <article class="review-item is-active">
+              <div class="review-card review-card--text">
+                <header class="review-card__header">
+                  <h3 class="review-card__name">Віталій Васильович Вітокс, ФГ</h3>
+                  <p class="review-card__meta">
+                    Черкаська обл.
+                  </p>
+                </header>
+                <p class="review-card__text">
+                  Я сам сію. І голова ФГ і працівник. Посів відповідальний процес, нікому не довіряю. Ви не уявляєте як ці штука полегшила мою роботу.
+                </p>
+              </div>
+            </article>
+
+            <!-- Картка 2: відео -->
+            <article class="review-item is-active">
+              <div class="review-card review-card--video">
+                <header class="review-card__header">
+                  <h3 class="review-card__name">Відео-відгук</h3>
+                 
+                </header>
+                <div class="review-video">
+                  <!-- заміни VIDEO_ID_1 на свій -->
+                  <iframe
+                    src="https://www.youtube.com/embed/bjfGGQfRM5g"
+                    title="Відгук клієнта TerraNavix"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                    loading="lazy"
+                  ></iframe>
+                </div>
+              </div>
+            </article>
+
+            <!-- Картка 3 -->
+            <article class="review-item">
+              <div class="review-card review-card--text">
+                <header class="review-card__header">
+                  <h3 class="review-card__name">ФГ "СОТА"</h3>
+                  <p class="review-card__meta">
+                    Кіровоградська обл. 
+                  </p>
+                </header>
+                <p class="review-card__text">
+                  Працює нормально. Я задоволений роботою менеджера та сервісної служби – всі молодці, особливо інженер: постійно на зв’язку, надає необхідні консультації та все чітко пояснює. Уже порекомендував вас своїм знайомим, і дехто з них також почав з вами співпрацювати.
+                </p>
+              </div>
+            </article>
+
+            <!-- Картка 4: відео -->
+          <article class="review-item">
+            <div class="review-card review-card--text">
+            <div class="review-item__body">
+              <h3 class="review-card__name mb25">Огляд роботи Terra<span class="brand-navix">NaviX</span> на полі (TikTok)</h3>
+
+              <div class="review-video">
+                <a
+                  href="https://www.tiktok.com/@tkachenko_agro/video/7563556737865829688"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="review-video-thumb review-video-thumb--tiktok"
+                >
+                  <span class="review-video-play">▶</span>
+                  <span class="review-video-badge">TikTok</span>
+                </a>
+
+                </div>
+              </div>
+            </div>
           </article>
-          <article class="tn-card">
-            <h3>Все в одному блоці</h3>
-            <p>
-              Вбудований дисплей, електричне кермо, антена та IMU працюють як єдиний комплекс —
-              мінімум кабелів, максимум надійності.
-            </p>
-          </article>
-          <article class="tn-card">
-            <h3>Простий старт</h3>
-            <p>
-              Монтаж за один день, інтуїтивний інтерфейс, підтримка новачків сервісною командою.
-            </p>
-          </article>
+
+                      <!-- Картка 5 -->
+            <article class="review-item">
+              <div class="review-card review-card--text">
+                <header class="review-card__header">
+                  <h3 class="review-card__name">Саюн Олексій</h3>
+                  <p class="review-card__meta">
+                    Черкаська обл. 
+                  </p>
+                </header>
+                <p class="review-card__text">
+                  Дуже крутий автопілот, користуюсь пів року. Швидко налаштовується, простий в управлінні. Набагато полегшує роботу в полі. Довго вагався щоб встановити, але не жалію ні хвилини. Рекомендую
+                </p>
+              </div>
+            </article>
+
+
+            <!-- Картка 6 -->
+            <article class="review-item">
+              <div class="review-card review-card--text">
+                <header class="review-card__header">
+                  <h3 class="review-card__name">КОЛОС СФГ</h3>
+                  <p class="review-card__meta">
+                    Чернігівська обл. · робота з RTK FRENDT
+                  </p>
+                </header>
+                <p class="review-card__text">
+                  Замовив автопілот із встановленням. Уже випробував його в роботі – все працює добре. Особливо хочу відзначити роботу свого менеджера: працював чудово, все детально пояснює, хороший хлопець. У своєму населеному пункті вже всім про вас розповідаю та активно рекомендую.
+                </p>
+              </div>
+            </article>
+
+            <!-- Картка 7 -->
+            <article class="review-item">
+              <div class="review-card review-card--text">
+                <header class="review-card__header">
+                  <h3 class="review-card__name">ПРИДНІПРОВСЬКИЙ КРАЙ, СТОВ</h3>
+                  <p class="review-card__meta">
+                    Черкаська обл.
+                  </p>
+                </header>
+                <p class="review-card__text">
+                  Співпрацював з компанією по автопілоту та FlyAgData. В обох випадках залишився задоволений. Технічна підтримка якісна, додаткових потреб не виникало. Інженери чудово впоралися зі встановленням та професійним налаштуванням. Був випадок із контролером, який вийшов з ладу, – інженери оперативно приїхали та все відремонтували.
+                </p>
+              </div>
+            </article>
+
+
+            <!-- Далі можна просто додавати ще <article class="review-item">... -->
+          </div>
+
+          <button
+            class="reviews-arrow reviews-arrow--next"
+            type="button"
+            aria-label="Наступні відгуки"
+          >
+            ›
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Порівняння: без автопілота / з TerraNavix -->
+
+
+
+
+    <!-- Екосистема, зберігання даних — «як соцмережа для ваших полів» -->
+    <section id="ecosystem" class="section section-ecosystem">
+      <div class="container">
+        <div class="ecosystem-header">
+          <span class="badge badge-soft">Чому TerraNavix?</span>
+          <h2>Чому господарства переходять на TerraNavix</h2>
+  
+        </div>
+
+        <div class="ecosystem-grid">
+          <div class="ecosystem-card">
+            <h3>Хмарне зберігання</h3>
+            <p>
+              Усі AB-лінії, контури полів та історія змін зберігаються у вашому акаунті. Поле
+              обробляли торік? Просто оберіть готовий маршрут — і автопілот повторить його.
+            </p>
+          </div>
+
+          <div class="ecosystem-card">
+            <h3>Менше перекриттів</h3>
+            <p>
+              Автопілот іде по точних лініях — ви не перевитрачаєте поле добривами чи ЗЗР
+              і не залишаєте необроблених смуг.
+            </p>
+          </div>
+
+          <article class="ecosystem-card">
+            <h3>Легкість у роботі</h3>
+            <p>
+              Навіть новий механізатор з перших днів показує точну роботу. TerraNavix
+              тримає лінію, механізатор слідкує за агрегатом.
+            </p>
+          </article>
+
+          <article class="ecosystem-card">
+            <h3>Комфорт для водія</h3>
+            <p>
+              Менше напруги, менше втоми — особливо на великих ділянках і у нічних зміни.
+              Оператор не бореться з кермом, а контролює процес.
+            </p>
+          </article>
+
+
+
+
+        </div>
+
+      </div>
+    </section>
+
+
+
     <!-- Порівняння полів: без автопілота vs з TerraNavix -->
-    <section class="tn-section" id="autopilot-compare">
-      <div class="tn-container">
-        <div class="tn-compare-header">
-          <span class="tn-badge tn-badge--soft">До / після TerraNavix</span>
-          <h2 class="tn-section__title">
-            Як змінюється поле, коли трактор тримає ідеальну лінію
-          </h2>
-          <p class="tn-compare__sub">
-            Два однакові поля. Ліворуч трактор їде «на око» і залишає криву траєкторію.
-            Праворуч TerraNavix веде його рівними проходами — мінімум перекриттів і пропусків.
-          </p>
-        </div>
+    <section id="compare" class="section section-compare">
+  <div class="container">
+    <div class="compare-header">
+      <span class="badge badge-soft">До / після TerraNavix</span>
+      <h2>Як змінюється поле, коли трактор тримає ідеальну лінію</h2>
+      <p class="compare-sub">
+        Два однакові поля. Ліворуч трактор «гуляє» від траєкторії, праворуч — TerraNavix
+        веде його точно по лінії без пропусків і перекриттів.
+      </p>
+    </div>
 
-        <div class="tn-compare-fields">
-          <!-- Без автопілота -->
-          <div class="tn-field-box">
-            <div class="tn-field-box__title">Без автопілота</div>
-            <p class="tn-compare__hint">
-              Червоний кружечок рухається по полю, часто від’їжджаючи вбік — так виглядає робота «на око».
-            </p>
-            <div class="tn-field-visual tn-field-visual--manual">
-              <canvas class="tn-field-canvas" data-mode="manual"></canvas>
-              <div class="tn-field-label">
-                Перекриття, пропуски, «змійка»
-              </div>
-            </div>
-          </div>
+    <div class="compare-fields">
+      <!-- Без автопілота -->
+      <div class="field-box">
+        <div class="field-box-title">Без автопілота</div>
+        <p class="compare-hint">
+          Червоний трактор не тримає рівні проходи — це зайві перекриття,
+          витрати пального та «криві» ряди.
+        </p>
+        <canvas class="field-canvas" data-mode="manual"></canvas>
 
-          <!-- З TerraNavix -->
-          <div class="tn-field-box">
-            <div class="tn-field-box__title tn-field-box__title--accent">З TerraNavix</div>
-            <p class="tn-compare__hint">
-              Зелений кружечок рухається згори донизу й назад майже по ідеальній лінії.
-            </p>
-            <div class="tn-field-visual tn-field-visual--auto">
-              <canvas class="tn-field-canvas" data-mode="auto"></canvas>
-              <div class="tn-field-label tn-field-label--good">
-                Рівні проходи, мінімум перекриттів
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-
-    <!-- Характеристики -->
-    <section class="tn-section tn-section--alt" id="specs">
-      <div class="tn-container tn-specs">
-        <div class="tn-specs__left">
-          <h2 class="tn-section__title">Ключові характеристики</h2>
-          <p class="tn-section__subtitle">
-            TerraNavix розроблено спеціально для аграріїв, яким важлива стабільна точність і надійність у будь-яких умовах.
-          </p>
-          <ul class="tn-specs__list">
-            <li><span>Точність:</span> до ±2,5 см (RTK)</li>
-            <li><span>Швидкість роботи:</span> 0,5 – 18 км/год</li>
-            <li><span>Захист:</span> IP65/67, робота від -20°C до +70°C</li>
-            <li><span>Інтерфейси:</span> USB, CAN, GNSS, 4G, Bluetooth</li>
+        <div class="field-summary field-summary--bad">
+          <h4 class="field-summary-title">Що відбувається на полі</h4>
+          <ul class="field-summary-list">
+            <li>Перекриття до <strong>15&nbsp;%</strong> по всьому полю.</li>
+            <li>Місцями <strong>подвійне внесення</strong> добрив та ЗЗР.</li>
+            <li>Механізатор постійно «ловить» ряд, швидко втомлюється.</li>
           </ul>
         </div>
-        <div class="tn-specs__right">
-          <div class="tn-specs__card">
-            <h3>RTK-сигнал</h3>
-            <ul>
-              <li>Формати: RTCM 3.x</li>
-              <li>Підключення через SIM-карту або радіоканал</li>
-              <li>Готовність до роботи одразу після встановлення</li>
-            </ul>
-          </div>
-          <div class="tn-specs__card">
-            <h3>Стабільність руху</h3>
-            <ul>
-              <li>Компенсація крену, тангажу та рельєфу</li>
-              <li>Рівні колії навіть на складних полях</li>
-            </ul>
-          </div>
-        </div>
       </div>
-    </section>
 
-    <!-- Комплектація -->
-    <section class="tn-section" id="kit">
-      <div class="tn-container">
-        <h2 class="tn-section__title">Що входить у комплект</h2>
-        <div class="tn-grid tn-grid--3 tn-kit">
-          <article class="tn-card">
-            <h3>Дисплей 10.1"</h3>
-            <p>Android 10, сенсорний, захист IP65, зрозумілий інтерфейс для механізатора.</p>
-          </article>
-          <article class="tn-card">
-            <h3>Електричне кермо RW2</h3>
-            <p>Високий крутний момент, до 100 об/хв, плавна робота без ривків.</p>
-          </article>
-          <article class="tn-card">
-            <h3>GNSS антена P300</h3>
-            <p>Мульти-GNSS, захист IP67, стабільний прийом сигналу на полі.</p>
-          </article>
-          <article class="tn-card">
-            <h3>IMU-модуль</h3>
-            <p>Компенсація рельєфу та коливань техніки для точної колії.</p>
-          </article>
-          <article class="tn-card">
-            <h3>Камера (опція)</h3>
-            <p>720p, IP67 — додатковий контроль зони агрегату.</p>
-          </article>
-          <article class="tn-card">
-            <h3>Кабелі та інструкції</h3>
-            <p>Повний набір для монтажу, відеоінструкції та друковані матеріали.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+      <!-- З TerraNavix -->
+      <div class="field-box">
+        <div class="field-box-title field-box-title--accent">З TerraNavix</div>
+        <p class="compare-hint">
+          Зелений трактор рухається майже ідеально — рівні проходи,
+          чітка геометрія поля та контроль кожного гектара.
+        </p>
+        <canvas class="field-canvas" data-mode="auto"></canvas>
 
-    <!-- Ціна та пропозиція -->
-    <section class="tn-section tn-section--alt" id="price">
-      <div class="tn-container tn-price">
-        <div class="tn-price__left">
-          <h2 class="tn-section__title">Вартість та умови</h2>
-          <p class="tn-section__subtitle">
-            Комплект TerraNavix доступний вже сьогодні — без прихованих платежів.
-          </p>
-          <div class="tn-price__value">
-            3 999 $ <span>з ПДВ</span>
-          </div>
-          <ul class="tn-price__list">
-            <li>RTK-сигнал у комплекті</li>
-            <li>Супровід сервісної служби</li>
-            <li>Гарантія та навчання персоналу</li>
+        <div class="field-summary field-summary--good">
+          <h4 class="field-summary-title">Що змінює TerraNavix</h4>
+          <ul class="field-summary-list">
+            <li>Перекриття знижуються до <strong>≈3&nbsp;%</strong>.</li>
+            <li>До <strong>10–12&nbsp;% економії</strong> на добривах, ЗЗР та пальному.</li>
+            <li>Рівні ряди, спокійні нічні зміни й менша втома механізатора.</li>
           </ul>
         </div>
-        <div class="tn-price__right">
-          <div class="tn-price__card">
-            <h3>Почати просто</h3>
-            <p>Залиште контакти — ми підберемо рішення під вашу техніку та господарство.</p>
-            <button class="tn-btn tn-btn--primary" data-scroll="#lead">
-              Залишити заявку
+      </div>
+    </div>
+  </div>
+    </section>
+
+
+
+
+
+
+        <!-- Технічні характеристики + комплектація -->
+    <section id="specs" class="section">
+      <div class="container">
+        <h2>Технічні характеристики та комплектація</h2>
+
+
+          
+
+        <!-- 🔹 Карусель комплекту TerraNavix -->
+        <div class="specs-gallery">
+          <div class="specs-gallery-header">
+            <h3>Як виглядає комплект TerraNavix</h3>
+            <p>
+              Прокрутіть, щоб подивитися основні елементи системи. 
+            </p>
+          </div>
+
+
+
+            <button class="specs-arrow specs-arrow--prev" type="button" aria-label="Попередній елемент">
+              ‹
             </button>
+            <button class="specs-arrow specs-arrow--next" type="button" aria-label="Наступний елемент">
+              ›
+            </button>
+
+
+
+
+          <div class="specs-gallery-slider" data-slider="specs">
+
+            <div class="specs-gallery-track">
+              <!-- 1. Повний комплект (заміни src на своє фото комплекту) -->
+              <article class="specs-item">
+                <div class="specs-item-media">
+                  <img src="/assets/TerraNavix.png" alt="Повний комплект TerraNavix">
+                </div>
+                <div class="specs-item-text mt20">
+
+                   <h3>Технічні характеристики</h3>
+                  <ul>
+                    <li>Точність: ±2,5 см</li>
+                    <li>Робоча швидкість: 0,5–18 км/год</li>
+                    <li>Захист: IP65 / IP67</li>
+                    <li>Температурний діапазон: -20°C … +70°C</li>
+                    <li>Інтерфейси: USB, CAN, GPS, 4G, Bluetooth</li>
+                    <li>Стабільна робота навіть при низьких швидкостях від 0,5 км/год</li>
+                    <li>Підтримка RTK-сигналів через SIM-карту</li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- 2. GNSS-антена -->
+              <article class="specs-item">
+                <div class="specs-item-media">
+                  <img src="/assets/antenna.png" alt="GNSS-антена P300">
+                </div>
+                <div class="specs-item-text">
+                  <h4>GNSS-антена P300</h4>
+                  <p>Мульти-GNSS антена(IP67, мульти-GNSS) з підтримкою RTK для стабільної точності до ±2,5 см по всьому полю.</p>
+                </div>
+              </article>
+
+              <!-- 3. Дисплей -->
+              <article class="specs-item">
+                <div class="specs-item-media">
+                  <img src="/assets/display.png" alt="Дисплей TerraNavix 10.1”">
+                </div>
+                <div class="specs-item-text">
+                  <h4>Дисплей 10.1”</h4>
+                  <p>Яскравий екран з Android 10, IP65, сенсорний.</p>
+                </div>
+              </article>
+
+              <!-- 4. Електричне кермо -->
+              <article class="specs-item">
+                <div class="specs-item-media">
+                  <img src="/assets/wheel.png" alt="Електричне кермо RW2">
+                </div>
+                <div class="specs-item-text">
+                  <h4>Електричне кермо RW2</h4>
+                  <p>Потужний електромеханічний мотор, який працює та замінить навіть досвідченого механізатора(>6,5 H-м, 100 об/хв).</p>
+                </div>
+              </article>
+
+              <!-- 5. IMU-модуль -->
+              <article class="specs-item">
+                <div class="specs-item-media">
+                  <img src="/assets/imu.png" alt="IMU-модуль">
+                </div>
+                <div class="specs-item-text">
+                  <h4>Зовнішній IMU-модуль</h4>
+                  <p>Компенсує рельєф та крени трактора, щоб лінія залишалася ідеально рівною на схилах.</p>
+                </div>
+              </article>
+
+              <!-- 6. RAM-кріплення -->
+              <article class="specs-item">
+                <div class="specs-item-media">
+                  <img src="/assets/fastening.png" alt="RAM-кріплення">
+                </div>
+                <div class="specs-item-text">
+                  <h4>RAM-кріплення</h4>
+                  <p>Надійне кріплення для дисплея, антени та керма — для чистої кабіни без хаосу.</p>
+                </div>
+              </article>
+
+              <!-- 7. Кабельна мережа -->
+              <article class="specs-item">
+                <div class="specs-item-media">
+                  <img src="/assets/wiring.png" alt="Кабелі та джгути">
+                </div>
+                <div class="specs-item-text">
+                  <h4>Кабелі та джгути</h4>
+                  <p>Повністю готовий набір кабелів для швидкого монтажу без підрізання та «саморобних» рішень.</p>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Форма заявки -->
-    <section class="tn-section tn-section--form" id="lead">
-      <div class="tn-container tn-form">
-        <div class="tn-form__info">
-          <h2 class="tn-section__title">Залиште заявку на TerraNavix</h2>
-          <p class="tn-section__subtitle">
-            Вкажіть ваше ім’я, номер телефону та область — і наш менеджер зв’яжеться з вами,
-            щоб розповісти деталі та підібрати рішення під ваш парк техніки.
-          </p>
-        </div>
 
-        <form class="tn-form__form" id="lead-form">
-          <div class="tn-form__field">
-            <label for="name">Ім’я</label>
-            <input id="name" name="name" type="text" placeholder="Як до вас звертатися?" required />
+    <!-- Форма замовлення -->
+    <section id="order" class="section section-order">
+      <div class="container order-grid">
+        <div>
+          <h2>Замовити TerraNavix або консультацію</h2>
+          <p>
+            Заповніть форму, і наш менеджер FRENDT зв’яжеться з вами,
+            щоб підібрати оптимальну конфігурацію під вашу техніку.
+          </p>
+          <div class="order-hotline">
+            <span>Потрібно терміново?</span>
+            <a href="tel:+380674307870" class="order-hotline-link">
+              Зателефонувати зараз: +380&nbsp;67&nbsp;430&nbsp;78&nbsp;70
+            </a>
           </div>
-          <div class="tn-form__field">
-            <label for="phone">Номер телефону</label>
-            <input id="phone" name="phone" type="tel" placeholder="+38 ___ ___ __ __" required />
-          </div>
-          <div class="tn-form__field">
-            <label for="region">Область</label>
-            <select id="region" name="region" required>
-              <option value="" disabled selected>Оберіть область</option>
+
+        </div>
+        <form
+          id="order-form"
+          class="order-form"
+          action="/order-handler.php"
+          method="post"
+        >
+            <label>
+            Ім'я*
+            <input
+                type="text"
+                name="name"
+                required
+                maxlength="20"
+                placeholder="Як до вас звертатись?"
+            >
+            </label>
+
+            <label>
+              Телефон*
+              <input
+                type="tel"
+                name="phone"
+                required
+                inputmode="tel"
+                maxlength="13"
+                value="+380"
+                placeholder="+380XXXXXXXXX"
+              >
+            </label>
+
+
+          <label>
+            Область проживання
+            <select name="farmArea">
+              <option value="">Оберіть область</option>
               <option value="Вінницька">Вінницька</option>
               <option value="Волинська">Волинська</option>
               <option value="Дніпропетровська">Дніпропетровська</option>
@@ -310,35 +832,39 @@
               <option value="Черкаська">Черкаська</option>
               <option value="Чернівецька">Чернівецька</option>
               <option value="Чернігівська">Чернігівська</option>
-              <option value="м. Київ">м. Київ</option>
               <option value="Кримська">Кримська</option>
-              <option value="Інша область">Інша область</option>
+              <option value="Інша країна">Інша країна</option>
             </select>
-          </div>
-          <button type="submit" class="tn-btn tn-btn--primary tn-form__submit">
-            Надіслати
-          </button>
-          <p class="tn-form__note">
-            Натискаючи «Надіслати», ви погоджуєтесь на обробку персональних даних.
-          </p>
-          <div class="tn-form__status" id="form-status"></div>
+          </label>
+
+
+          <label>
+            Коментар
+            <textarea name="message" rows="3" placeholder="Коли зручно дзвонити? Який трактор?"></textarea>
+          </label>
+          <button type="submit" class="btn-primary btn-full">Надіслати заявку</button>
+          <p class="form-status" id="form-status"></p>
         </form>
       </div>
     </section>
+
+
+
+    
   </main>
 
-  <!-- Подяка поверх екрану -->
-  <div class="tn-overlay" id="thanks-overlay" aria-hidden="true">
-    <div class="tn-overlay__backdrop" data-overlay-close></div>
-    <div class="tn-overlay__dialog">
-      <h3>Дякуємо за заявку!</h3>
-      <p>Ми вже отримали ваші контакти. Менеджер зв’яжеться з вами найближчим часом.</p>
-      <button class="tn-btn tn-btn--primary" id="thanks-close" data-overlay-close>
-        Повернутися на сайт
-      </button>
-    </div>
-  </div>
 
-  <script src="./js/main.js"></script>
+
+  
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> FRENDT. TerraNavix — автоматичне керування нового покоління.</div>
+      <div>frendt.ua · info@frendt.ua · +38 (067) 430-78-70</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="/js/main.js"></script>
 </body>
 </html>
