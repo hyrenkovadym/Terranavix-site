@@ -2662,6 +2662,10 @@ body {
   gap: 12px;
 }
 
+.cookie-banner[hidden] {
+  display: none !important;
+}
+
 .cookie-banner__text {
   font-size: 14px;
   line-height: 1.45;
