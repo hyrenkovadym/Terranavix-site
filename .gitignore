@@ -22,3 +22,18 @@ data/leads.db
 # Логи
 logs/
 *.log
+
+# Build / cache / local artifacts
+dist/
+build/
+coverage/
+.nyc_output/
+.cache/
+
+# Local dependency lock (optional for this repo workflow)
+package-lock.json
+
+# Runtime data (keep sources in data/ trackable if needed)
+data/*.json
+data/*.csv
+data/*.db

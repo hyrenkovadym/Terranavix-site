@@ -8,7 +8,57 @@
     name="description"
     content="TerraNavix — система автоматичного водіння для сільськогосподарської техніки з точністю до ±2,5 см. Автопілот нового покоління від FRENDT."
   >
-  <link rel="stylesheet" href="/css/style.css">
+  <meta
+    name="keywords"
+    content="автопілот, дешевий автопілот, автопілот для трактора, агро автопілот, gps автопілот для трактора, система автоматичного водіння, точне землеробство, rtk автопілот, навігація для сільгосптехніки, terra navix, terranavix, frendt"
+  >
+  <link rel="stylesheet" href="./style.css?v=20260409_1">
+  <!-- Google Tag Manager -->
+  <script>
+    window.__TERRANAVIX_GTM_ID__ = window.__TERRANAVIX_GTM_ID__ || '';
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function gtag() { dataLayer.push(arguments); };
+    window.__setConsentDecision = function setConsentDecision(state) {
+      var isGranted = state === 'granted';
+      var payload = {
+        ad_storage: isGranted ? 'granted' : 'denied',
+        analytics_storage: isGranted ? 'granted' : 'denied',
+        ad_user_data: isGranted ? 'granted' : 'denied',
+        ad_personalization: isGranted ? 'granted' : 'denied',
+      };
+      try {
+        window.localStorage.setItem('terranavix_cookie_consent_v2', state);
+      } catch (err) {}
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', payload);
+      }
+      var banner = document.querySelector('[data-cookie-banner]');
+      if (banner) banner.hidden = true;
+    };
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 2000
+    });
+    gtag('set', 'ads_data_redaction', true);
+  </script>
+  <script>
+    (function(w,d,s,l,i){
+      var hasRealContainer = /^GTM-[A-Z0-9]+$/.test(i);
+      if (!hasRealContainer) return;
+      w[l] = w[l] || [];
+      w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+      var f = d.getElementsByTagName(s)[0];
+      var j = d.createElement(s);
+      var dl = l !== 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', window.__TERRANAVIX_GTM_ID__);
+  </script>
+  <!-- End Google Tag Manager -->
 
 
 </head>
@@ -855,16 +905,28 @@
 
 
 
-  
+  <div class="cookie-banner" data-cookie-banner hidden>
+    <div class="cookie-banner__text">
+      We use analytics cookies to improve TerraNavix.com.ua performance and marketing.
+    </div>
+    <div class="cookie-banner__actions">
+      <button type="button" class="cookie-banner__btn cookie-banner__btn--primary" data-consent-action="accept" onclick="window.__setConsentDecision('granted')">
+        Accept
+      </button>
+      <button type="button" class="cookie-banner__btn cookie-banner__btn--secondary" data-consent-action="reject" onclick="window.__setConsentDecision('denied')">
+        Reject
+      </button>
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="container footer-inner">
       <div>© <span id="year"></span> FRENDT. TerraNavix — автоматичне керування нового покоління.</div>
-      <div>frendt.ua · info@frendt.ua · +38 (067) 430-78-70</div>
+      <div>frendt.ua · <a href="mailto:info@frendt.ua">info@frendt.ua</a> · +38 (067) 430-78-70</div>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-  <script src="/js/main.js"></script>
+  <script src="./main.js?v=20260409_1"></script>
 </body>
 </html>

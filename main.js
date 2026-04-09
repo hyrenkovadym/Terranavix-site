@@ -1,5 +1,151 @@
 // ================== ХЕЛПЕРИ ==================
 
+const CONSENT_STORAGE_KEY = 'terranavix_cookie_consent_v2';
+
+function getPagePath() {
+  return window.location ? window.location.pathname : '/';
+}
+
+function normalizeText(value, maxLength = 120) {
+  return String(value || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLength);
+}
+
+function pushDataLayerEvent(eventName, params = {}) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: eventName,
+    ...params,
+  });
+}
+
+function updateConsentMode(status) {
+  const isGranted = status === 'granted';
+  const consentPayload = {
+    ad_storage: isGranted ? 'granted' : 'denied',
+    analytics_storage: isGranted ? 'granted' : 'denied',
+    ad_user_data: isGranted ? 'granted' : 'denied',
+    ad_personalization: isGranted ? 'granted' : 'denied',
+  };
+
+  if (typeof window.gtag === 'function') {
+    window.gtag('consent', 'update', consentPayload);
+  }
+
+  pushDataLayerEvent('consent_update', {
+    consent_status: status,
+    page_path: getPagePath(),
+  });
+}
+
+function initConsentBanner() {
+  const banner = document.querySelector('[data-cookie-banner]');
+  if (!banner) return;
+
+  let savedChoice = null;
+  try {
+    savedChoice = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+  } catch (err) {
+    console.warn('Cannot read consent from localStorage', err);
+  }
+
+  if (savedChoice === 'granted' || savedChoice === 'denied') {
+    updateConsentMode(savedChoice);
+    banner.hidden = true;
+  } else {
+    banner.hidden = false;
+  }
+
+  banner.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-consent-action]');
+    if (!button) return;
+
+    const action = button.getAttribute('data-consent-action');
+    const nextState = action === 'accept' ? 'granted' : 'denied';
+
+    try {
+      window.localStorage.setItem(CONSENT_STORAGE_KEY, nextState);
+    } catch (err) {
+      console.warn('Cannot save consent in localStorage', err);
+    }
+
+    updateConsentMode(nextState);
+    banner.hidden = true;
+  });
+}
+
+function getMessengerEventName(href) {
+  const normalizedHref = href.toLowerCase();
+  if (normalizedHref.includes('wa.me') || normalizedHref.includes('whatsapp')) {
+    return 'click_whatsapp';
+  }
+  if (normalizedHref.includes('t.me') || normalizedHref.includes('telegram')) {
+    return 'click_telegram';
+  }
+  if (normalizedHref.includes('m.me') || normalizedHref.includes('messenger.com')) {
+    return 'click_messenger';
+  }
+  return null;
+}
+
+function resolveCtaLocation(element) {
+  if (element.closest('header')) return 'header';
+  if (element.closest('.hero')) return 'hero';
+  const section = element.closest('section');
+  if (section && section.id) return section.id;
+  if (element.closest('footer')) return 'footer';
+  return 'unknown';
+}
+
+function initInteractionTracking() {
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const anchor = target.closest('a[href]');
+    if (anchor) {
+      const href = (anchor.getAttribute('href') || '').trim();
+      const normalizedHref = href.toLowerCase();
+
+      if (normalizedHref.startsWith('tel:')) {
+        pushDataLayerEvent('click_phone', {
+          phone_number: href.replace(/^tel:/i, ''),
+          page_path: getPagePath(),
+          link_url: href,
+        });
+      } else if (normalizedHref.startsWith('mailto:')) {
+        pushDataLayerEvent('click_email', {
+          email: href.replace(/^mailto:/i, ''),
+          page_path: getPagePath(),
+          link_url: href,
+        });
+      } else {
+        const messengerEventName = getMessengerEventName(normalizedHref);
+        if (messengerEventName) {
+          pushDataLayerEvent(messengerEventName, {
+            page_path: getPagePath(),
+            link_url: href,
+          });
+        }
+      }
+    }
+
+    const ctaElement = target.closest(
+      '.nav-cta, [data-open-order], #order-form button[type="submit"]'
+    );
+
+    if (ctaElement) {
+      pushDataLayerEvent('click_cta', {
+        cta_text: normalizeText(ctaElement.textContent),
+        cta_location: resolveCtaLocation(ctaElement),
+        page_path: getPagePath(),
+      });
+    }
+  });
+}
+
 function setCurrentYear() {
   const yearEl = document.getElementById('year');
   if (yearEl) {
@@ -86,6 +232,14 @@ function initOrderForm() {
       const data = await res.json();
 
       if (data.ok) {
+        const formPayload = {
+          form_id: 'order-form',
+          form_name: 'order_form',
+          page_path: getPagePath(),
+        };
+        pushDataLayerEvent('form_submit', formPayload);
+        pushDataLayerEvent('generate_lead', formPayload);
+
         statusEl.style.color = '#7CFF7F';
         statusEl.textContent = 'Дякуємо! Ми зв’яжемося з вами найближчим часом.';
         form.reset();
@@ -504,6 +658,11 @@ function initRoiCalculator() {
     const savings = area * costPerHa * (OVERLAP_DIFF / 100);
     const paybackSeasons = savings > 0 ? SYSTEM_COST / savings : Infinity;
     const economyPercent = (OVERLAP_DIFF / OVERLAP_MANUAL) * 100;
+    pushDataLayerEvent('form_submit', {
+      form_id: 'roi-form',
+      form_name: 'roi_calculator',
+      page_path: getPagePath(),
+    });
 
     if (resultSavings) {
       resultSavings.textContent = formatMoney(Math.round(savings));
@@ -799,6 +958,8 @@ if (socialToggle && socialBar) {
 // ================== СТАРТ ПІСЛЯ ЗАВАНТАЖЕННЯ ==================
 
 document.addEventListener('DOMContentLoaded', () => {
+  initConsentBanner();
+  initInteractionTracking();
   setCurrentYear();
   initOrderForm();
   initGsapHero();

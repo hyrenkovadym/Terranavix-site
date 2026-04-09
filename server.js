@@ -3,7 +3,12 @@ const express = require('express');
 const path = require('path');
 const fs = require('fs');
 
-const { appendLead } = require('./data/googleSheets'); // ⬅ додали
+let appendLead = async () => {};
+try {
+  ({ appendLead } = require('./data/googleSheets'));
+} catch (err) {
+  console.warn('Google Sheets integration is disabled: ./data/googleSheets not found.');
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -23,8 +28,45 @@ function ensureDataDir() {
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// фронт (public)
-app.use(express.static(path.join(__dirname, 'public')));
+// фронт
+const publicDir = path.join(__dirname, 'public');
+if (fs.existsSync(publicDir)) {
+  app.use(express.static(publicDir));
+}
+app.use(express.static(__dirname));
+
+function sendFirstExisting(res, candidates) {
+  const filePath = candidates.find((candidate) => fs.existsSync(candidate));
+  if (!filePath) {
+    res.status(404).send('Not found');
+    return;
+  }
+  res.sendFile(filePath);
+}
+
+// Backward-compatible aliases from old paths in index.html
+app.get('/css/style.css', (req, res) => {
+  sendFirstExisting(res, [
+    path.join(publicDir, 'style.css'),
+    path.join(publicDir, 'css', 'style.css'),
+    path.join(__dirname, 'style.css'),
+  ]);
+});
+
+app.get('/js/main.js', (req, res) => {
+  sendFirstExisting(res, [
+    path.join(publicDir, 'main.js'),
+    path.join(publicDir, 'js', 'main.js'),
+    path.join(__dirname, 'main.js'),
+  ]);
+});
+
+app.get('/', (req, res) => {
+  sendFirstExisting(res, [
+    path.join(publicDir, 'index.html'),
+    path.join(__dirname, 'index.html'),
+  ]);
+});
 
 // ----------------- ендпоінт форми -----------------
 app.post('/api/order', async (req, res) => {   // ⬅ зробили async
@@ -113,6 +155,6 @@ app.post('/api/order', async (req, res) => {   // ⬅ зробили async
 });
 
 // ----------------- старт сервера -----------------
-app.listen(process.env.PORT, process.env.HOST, () => {
+app.listen(PORT, process.env.HOST, () => {
   console.log(`TerraNavix landing запущено на http://localhost:${PORT}`);
 });
